@@ -1,0 +1,47 @@
+<div class="eliminacion-container" style="margin-left: 250px; padding: 2rem;">
+  <h2 class="text-center mb-4">Eliminación Directa</h2>
+
+  <div class="text-center mb-3">
+    <button class="btn btn-success" (click)="generarEliminacion()">Generar Eliminatorias</button>
+  </div>
+
+  <div *ngIf="!fase?.calendario?.length" class="alert alert-info text-center">
+    No hay eliminatorias generadas aún.
+  </div>
+
+  <table *ngIf="fase?.calendario?.length" class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>Ronda</th>
+        <th>Equipo A</th>
+        <th>Equipo B</th>
+        <th>Ganador</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let partido of fase.calendario; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ partido.equipoA }}</td>
+        <td>{{ partido.equipoB }}</td>
+
+        <td>
+          <div *ngIf="!partido.ganador">
+            <button class="btn btn-primary btn-sm me-2" (click)="seleccionarGanador(i, partido.equipoA)">
+              {{ partido.equipoA }}
+            </button>
+
+            <button *ngIf="partido.equipoB !== 'BYE'" class="btn btn-primary btn-sm" (click)="seleccionarGanador(i, partido.equipoB)">
+              {{ partido.equipoB }}
+            </button>
+          </div>
+
+          <span *ngIf="partido.ganador" class="badge bg-success">
+            Ganador: {{ partido.ganador }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

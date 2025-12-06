@@ -1,0 +1,17 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4 w-100" style="max-width: 600px; margin-left: 130px; background-color: #489ac03f; border: 2px solid #2846a7;">
+    <h3 style="color: #196d87; text-shadow: 1px 1px 0 #6c757d; text-align: center;">Crear torneo</h3>
+
+  <form (ngSubmit)="addTorneo()">
+      <div class="mb-5">
+        <label class="form-label">Nombre del Torneo</label>
+        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej. Torneo 2025-I">
+      </div>
+
+      <div class="text-end">
+        <button type="submit" class="btn btn-success">Crear Torneo</button>
+        <a [routerLink]="['/torneos']" class="btn btn-secondary ms-2">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

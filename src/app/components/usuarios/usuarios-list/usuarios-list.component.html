@@ -1,0 +1,46 @@
+<div class="usuarios-list-container" style="margin-left: 250px; padding: 2rem;">
+  <h2 class="fs-3 fw-bold text-dark text-uppercase lh-lg text-center">Listado de usuarios</h2>
+
+  <div class="row mb-3 align-items-center g-3">
+    <div class="col-12 col-md-6 text-md-start">
+      <a class="btn btn-success bi-plus" [routerLink]="['/usuarios/add']">Agregar usuario</a>
+    </div>
+    <div class="col-12 col-md-4 ms-auto">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Buscar usuario por nombre" [(ngModel)]="buscarNombreUsuario">
+        <button class="btn btn-success" type="button" (click)="filtrarUsuarios()">Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover border-info table-striped mt-3">
+      <thead>
+        <tr>
+          <th><i class="bi bi-person-vcard"></i> Id</th>
+          <th><i class="bi bi-person"></i> Nombre</th>
+          <th><i class="bi bi-envelope"></i> Email</th>
+          <th><i class="bi bi-shield-check"></i> Rol</th>
+          <th><i class="bi bi-calendar-event"></i> Fecha creación</th>
+          <th><i class="bi bi-gear-fill"></i> Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of usuariosFiltrados">
+          <td>{{ usuario._id }}</td>
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.rol }}</td>
+          <td>{{ usuario.fechaCreacion | date:'short' }}</td>
+          <td>
+            <div class="btn-group" role="group">
+              <a class="btn btn-primary bi-pencil" [routerLink]="['/usuarios/edit', usuario._id]">Editar</a>
+              <button class="btn btn-danger bi-trash" (click)="deleteUsuario(usuario._id)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

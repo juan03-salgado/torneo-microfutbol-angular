@@ -1,0 +1,32 @@
+<div class="equipos-list-container" style="margin-left: 250px; padding: 2rem;">
+  <h2 class="mb-4 fw-bold text-uppercase text-center">Equipos Registrados</h2>
+
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Buscar equipo..." [(ngModel)]="buscarNombreEquipo" (input)="filtrarEquipo()">
+  </div>
+
+<div *ngIf="equiposFiltrados.length === 0" class="alert alert-info text-center">No hay equipos registrados.</div>
+  <div *ngIf="equiposFiltrados.length > 0" class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Equipo</th>
+          <th>Delegado</th>
+          <th>Jugadores</th>
+          <th>Torneo</th>
+          <th>Fecha registro</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let equipo of equiposFiltrados">
+          <td>{{ equipo.nombre }}</td>
+          <td>{{ equipo.delegadoId.nombre }}</td>
+          <td>{{ contarJugadores(equipo._id)}}</td>
+          <td>{{ equipo.torneoId?.nombre || "Sin torneo"}}</td>
+          <td>{{ equipo.fechaCreacion | date: 'dd/MM/yyyy'}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

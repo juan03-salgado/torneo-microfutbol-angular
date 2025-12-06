@@ -1,0 +1,38 @@
+.dashboard-content {
+  margin-left: 0;
+  padding-left: 20px;
+  padding-top: 20px;
+  border-radius: 15px;
+  transition: all 0.3s;
+}
+
+.stats-card {
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-card:hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.banner-container {
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .dashboard-content {
+    margin-left: 250px !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-content {
+    margin-left: 0 !important;
+  }
+}

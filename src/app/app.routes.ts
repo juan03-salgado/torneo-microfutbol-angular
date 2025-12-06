@@ -1,3 +1,50 @@
 import { Routes } from '@angular/router';
+import { LoginUsuariosComponent } from './components/home/login-usuarios/login-usuarios.component';
+import { JugadoresAddComponent } from './components/jugadores/jugadores-add/jugadores-add.component';
+import { JugadoresPutComponent } from './components/jugadores/jugadores-put/jugadores-put.component';
+import { JugadoresDetallesComponent } from './components/jugadores/jugadores-detalles/jugadores-detalles.component';
+import { HomeAdminComponent } from './components/home/home-admin/home-admin.component';
+import { EquipoAddComponent } from './components/equipos/equipo-add/equipo-add.component';
+import { EquipoPutComponent } from './components/equipos/equipo-put/equipo-put.component';
+import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/auth-admin.guard';
+import { UsuariosListComponent } from './components/usuarios/usuarios-list/usuarios-list.component';
+import { HomeDelegadoComponent } from './components/home/home-delegado/home-delegado.component';
+import { delegadoGuard } from './guards/delegado.guard';
+import { TorneosListComponent } from './components/torneos/torneos-list/torneos-list.component';
+import { TorneosAddComponent } from './components/torneos/torneos-add/torneos-add.component';
+import { UsuariosAddComponent } from './components/usuarios/usuarios-add/usuarios-add.component';
+import { UsuariosPutComponent } from './components/usuarios/usuarios-put/usuarios-put.component';
+import { JugadoresPendientesComponent } from './components/jugadores/jugadores-pendientes/jugadores-pendientes.component';
+import { EquipoGeneralComponent } from './components/equipos/equipo-general/equipo-general.component';
+import { FasesAddComponent } from './components/torneos/fases-add/fases-add.component';
+import { FasesListComponent } from './components/torneos/fases-list/fases-list.component';
+import { CalendarioComponent } from './components/torneos/calendario/calendario.component';
+import { FasesPutComponent } from './components/torneos/fases-put/fases-put.component';
+import { EliminacionComponent } from './components/torneos/eliminacion/eliminacion.component';
+import { HomePublicoComponent } from './components/home/home-publico/home-publico.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {path: '', redirectTo: '/home-publico', pathMatch: 'full'},
+    {path: 'login', component: LoginUsuariosComponent},
+    {path: 'home-admin', component: HomeAdminComponent, canActivate: [adminGuard]},
+    {path: 'home-delegado', component: HomeDelegadoComponent, canActivate: [delegadoGuard]},
+    {path: 'home-publico', component: HomePublicoComponent},
+    {path: 'usuarios', component: UsuariosListComponent, canActivate: [adminGuard]},
+    {path: 'usuarios/add', component: UsuariosAddComponent, canActivate: [adminGuard]},
+    {path: 'usuarios/edit/:id', component: UsuariosPutComponent, canActivate: [adminGuard]},
+    {path: 'jugadores/add', component: JugadoresAddComponent, canActivate: [delegadoGuard]},
+    {path: 'jugadores/edit/:id', component: JugadoresPutComponent, canActivate: [delegadoGuard]},
+    {path: 'jugadores/detalle/:id', component: JugadoresDetallesComponent, canActivate: [delegadoGuard]},
+    {path: 'jugadores/pendientes', component: JugadoresPendientesComponent, canActivate: [adminGuard]},
+    {path: 'equipos/add', component: EquipoAddComponent, canActivate: [delegadoGuard]},
+    {path: 'equipos/edit/:id', component: EquipoPutComponent, canActivate: [delegadoGuard]},
+    {path: 'equipos/general', component: EquipoGeneralComponent, canActivate: [adminGuard]},
+    {path: 'torneos', component: TorneosListComponent, canActivate: [authGuard]},
+    {path: 'torneos/add', component: TorneosAddComponent, canActivate: [adminGuard]},
+    {path: 'torneos/:torneoId/fases', component: FasesListComponent, canActivate: [adminGuard]},
+    {path: 'torneos/:torneoId/fases/add', component: FasesAddComponent, canActivate: [adminGuard]},
+    {path: 'torneos/:torneoId/fases/edit/:faseId', component: FasesPutComponent, canActivate: [adminGuard]},
+    {path: 'torneos/:torneoId/fases/:calendario', component: CalendarioComponent, canActivate: [adminGuard]},
+    {path: 'torneos/:torneoId/fases/:faseId/eliminacion', component: EliminacionComponent, canActivate: [adminGuard]},
+];

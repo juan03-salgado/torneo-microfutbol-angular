@@ -1,0 +1,56 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4 w-100" style="max-width: 600px; background-color: #489ac03f; border: 2px solid #2846a7;">
+    <h3 class="text-center" style="color: #196d87; text-shadow: 1px 1px 0 #6c757d;">Agregar Jugador</h3>
+
+    <form (ngSubmit)="addJugador()">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre</label>
+        <input type="text" class="form-control" style="border: 2px solid #28a792;" [(ngModel)]="nombre" name="nombre" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Cédula</label>
+        <input type="text" class="form-control" style="border: 2px solid #28a792;" [(ngModel)]="cedula" name="cedula" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Fecha de Nacimiento</label>
+        <input type="date" class="form-control" style="border: 2px solid #28a792;" [(ngModel)]="fechaNacimiento" name="fechaNacimiento" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Tipo de Jugador</label>
+        <select class="form-select" style="border: 2px solid #28a792;" [(ngModel)]="tipoJugador" name="tipoJugador" required>
+          <option value="Habitante">Habitante</option>
+          <option value="Propietario">Propietario</option>
+          <option value="Policia">Policía</option>
+          <option value="Docente-Dorado">Docente/Trabajador I.E. El Dorado</option>
+          <option value="Docente-Vallejo">Docente/Trabajador/Padre Fundación Vallejo</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Número de camiseta</label>
+        <input type="number" class="form-control" style="border: 2px solid #28a792;" [(ngModel)]="numero" name="numero" min="1" max="20" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Foto</label>
+        <input type="file" name="foto" class="form-control" style="border: 2px solid #28a792;" (change)="subirFoto($event)">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Documentos</label>
+        <input type="file" name="documentos" class="form-control" style="border: 2px solid #28a792;" multiple (change)="subirDocumentos($event)">
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a class="btn btn-secondary" [routerLink]="['/home-delegado']">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+

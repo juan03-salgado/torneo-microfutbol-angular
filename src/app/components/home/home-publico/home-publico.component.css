@@ -1,0 +1,84 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.card h4 {
+  color: #0d6efd;
+}
+
+input.form-control {
+  border-radius: 50px;
+  padding: 12px 20px;
+}
+
+.navbar {
+  border-bottom: 2px solid #0d6efd;
+}
+
+.list-group-item {
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+.list-group-item a {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .btn.rounded-pill {
+    padding: 6px 12px !important;
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .form-control-lg {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  table.table th,
+  table.table td {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+
+  .btn.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .navbar-brand {
+    font-size: 1.4rem;
+  }
+
+  .btn.rounded-pill {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  table.table th, table.table td {
+    font-size: 0.9rem;
+  }
+}

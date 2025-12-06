@@ -1,0 +1,51 @@
+<div class="usuarios-list-container" style="margin-left: 250px; padding: 2rem;">
+  <h2 class="fs-3 fw-bold text-dark text-uppercase lh-lg">Calendario de la Fase</h2>
+
+  <div class="row mb-3 align-items-center g-3">
+    <div class="col-12 col-md-6 text-md-start">
+      <a class="btn btn-secondary" [routerLink]="['/torneos']">Volver a Torneos</a>
+    </div>
+  </div>
+
+  <div *ngIf="fase">
+    <div class="mb-3">
+      <p class="mb-1"><strong>Nombre de la Fase:</strong> {{ fase.nombre }}</p>
+      <p class="mb-0"><strong>Tipo:</strong> {{ fase.tipo }}</p>
+    </div>
+
+  <h4 class="mt-4 fw-bold">Equipos</h4>
+    <ul class="list-group mb-4">
+      <li *ngFor="let eq of fase.equipos" class="list-group-item">
+        {{ eq.nombre }}
+      </li>
+      <li *ngIf="fase.equipos.length === 0" class="list-group-item text-muted">
+        No hay equipos registrados.
+      </li>
+    </ul>
+
+  <h4 class="mt-4 fw-bold">Partidos</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover border-info table-striped mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>Id</th>
+            <th>Equipo A</th>
+            <th>Equipo B</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let partido of fase.calendario; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ partido.equipoA }}</td>
+            <td>{{ partido.equipoB }}</td>
+            <td>{{ partido.fecha ? (partido.fecha | date:'shortDate') : 'Fecha sin asignar' }}</td>
+          </tr>
+          <tr *ngIf="fase.calendario.length === 0">
+            <td colspan="4" class="text-center text-muted">No hay partidos programados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100" style="margin-top: -100px;">
+  <div class="card shadow-lg p-4 w-100 jugador-card" style="max-width: 700px; border: 2px solid #27d1d1;">
+    <h3 class="text-center mb-4" style="color: #196d87; text-shadow: 1px 1px 0 #6c757d;">Detalle del Jugador</h3>
+
+    <div class="row align-items-center">
+      <div class="col-md-4 d-flex justify-content-center mb-3 mb-md-0">
+      <img *ngIf="jugador" [src]="jugador.foto ? 'http://localhost:4000/uploads/' + jugador.foto : 'assets/user-placeholder.png'" class="img-thumbnail"style="width: 180px; height: 180px; object-fit: cover; border-radius: 10px;">    
+
+<ng-template #noFoto>
+          <div class="rounded-circle bg-info d-flex justify-content-center align-items-center text-white border border-primary jugador-foto" style="width:180px; height:180px;">
+            Sin foto
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="col-md-8 text-md-start">
+        <h4 class="fw-bold jugador-nombre text-uppercase">{{ jugador.nombre }}</h4>
+        <p><strong>Número:</strong> {{ jugador.numero }}</p>
+        <p><strong>Cédula:</strong> {{ jugador.cedula }}</p>
+        <p><strong>Fecha de nacimiento:</strong> {{ jugador.fechaNacimiento | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Tipo de jugador:</strong> {{ jugador.tipoJugador }}</p>
+        <p><strong>Equipo:</strong> {{ jugador.equipoId.nombre || 'Sin equipo' }}</p>
+        <p><strong>Estado: </strong> 
+          <span [ngClass]="{'text-warning': jugador.estado === 'Pendiente','text-success': jugador.estado === 'Validado','text-danger': jugador.estado === 'Rechazado'}">{{ jugador.estado }}</span>
+        </p>
+        <p *ngIf="jugador.motivoRechazo"><strong>Motivo rechazo:</strong> {{ jugador.motivoRechazo }}</p>
+        <p class="text-muted"><small>Fecha de registro: {{ jugador.fechaCreacion | date:'dd/MM/yyyy' }}</small></p>
+      </div>
+    </div>
+
+    <div class="row mt-4 align-items-start">
+      <div class="col-md-9">
+        <h5 class="text-dark">Documentos</h5>
+        <ul class="list-unstyled d-flex flex-column" *ngIf="jugador.documentos.length > 0; else noDocs">
+          <li *ngFor="let doc of jugador.documentos" class="mb-1">
+            <a [href]="doc" target="_blank" class="btn btn-outline-primary btn-sm">{{ doc }}</a>
+          </li>
+        </ul>
+        <ng-template #noDocs>
+          <p class="text-muted">No hay documentos cargados.</p>
+        </ng-template>
+      </div>
+      <div class="col-md-3 d-flex align-items-start justify-content-md-end mt-2 mt-md-0">
+        <a class="btn btn-secondary" [routerLink]="['/home-delegado']">Volver</a>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,38 @@
+<div class="dashboard-content d-flex flex-column min-vh-100">
+
+  <div class="container py-5">
+    <h2 class="mb-4 fw-bold text-uppercase">Panel de Administración</h2>
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-md-6 col-lg-4">
+        <div class="stats-card bg-primary text-white p-4 rounded-4 shadow-sm" [routerLink]="['/usuarios']">
+          <h5 class="mb-3"><i class="bi bi-people-fill"></i> Usuarios</h5>
+          <p class="fs-4 m-0">{{ usuarios.length }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-6 col-lg-4">
+        <div class="stats-card bg-success text-white p-4 rounded-4 shadow-sm" [routerLink]="['/equipos/general']">
+          <h5 class="mb-3"><i class="bi bi-shield"></i> Equipos</h5>
+          <p class="fs-4 m-0">{{ equipos.length }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-6 col-lg-4">
+        <div class="stats-card bg-warning text-dark p-4 rounded-4 shadow-sm" [routerLink]="['/jugadores/pendientes']">
+          <h5 class="mb-3"><i class="bi bi-people"></i> Jugadores pendientes</h5>
+          <p class="fs-4 m-0">{{ jugadorPendiente.length }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-6 col-lg-4">
+        <div class="stats-card bg-info text-white p-4 rounded-4 shadow-sm" [routerLink]="['/torneos']">
+          <h5 class="mb-3"><i class="bi bi-calendar-event"></i> Torneos</h5>
+          <p class="fs-4 m-0">{{ torneos.length }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

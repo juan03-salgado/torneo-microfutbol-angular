@@ -1,0 +1,55 @@
+<div class="jugadores-list-container" style="margin-left: 250px; padding: 2rem;">
+
+  <h2 class="mb-5 fw-bold text-uppercase text-center">Jugadores pendientes por validar</h2>
+
+  <div *ngIf="jugadorPendiente.length === 0" class="alert alert-info text-center py-3">
+      No hay jugadores pendientes por validar
+  </div>
+
+<div *ngIf="jugadorPendiente.length > 0" class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm rounded">
+        <thead class="table-dark text-uppercase">
+          <tr>
+            <th scope="col">Foto</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Cédula</th>
+            <th scope="col">Equipo</th>
+            <th scope="col">Tipo de Jugador</th>
+            <th scope="col">Documento</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+    <tbody>
+        <tr *ngFor="let jugador of jugadorPendiente" class="align-middle">
+             <td>
+              <img *ngIf="jugador.foto" [src]="'http://localhost:4000/uploads/' + jugador.foto" alt="Foto jugador"width="100">
+              <span *ngIf="!jugador.foto" class="text-muted">Sin foto</span>
+            </td>
+                <td class="fw-semibold">{{ jugador.nombre }}</td>
+                <td>{{ jugador.cedula }}</td>
+                <td>{{ jugador.equipoId?.nombre || 'Sin equipo' }}</td>
+                <td>
+                    <span class="badge bg-primary text-white">{{ jugador.tipoJugador }}</span>
+                </td>
+            <td>
+        <ng-container *ngIf="jugador.documentos && jugador.documentos.length > 0; else noDocs">
+          <button *ngFor="let doc of jugador.documentos" class="btn btn-outline-secondary btn-sm mb-1"(click)="verDocumento(doc)">Ver Documento</button>
+        </ng-container>
+        
+      <ng-template #noDocs>
+        <span class="text-muted">Sin documentos</span>
+      </ng-template>
+      </td>
+
+      <td>
+        <div class="d-flex flex-column gap-2">
+          <button class="btn btn-success btn-sm fw-bold" (click)="validarJugador(jugador._id)">Validar ✔</button>
+            <textarea class="form-control form-control-sm" [(ngModel)]="motivoRechazo[jugador._id]" rows="2" placeholder="Ej: Documento ilegible, falta recibo..."></textarea>
+              <button class="btn btn-danger btn-sm fw-bold" (click)="rechazarJugador(jugador._id)">Rechazar ✖</button>
+            </div>
+          </td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</div>

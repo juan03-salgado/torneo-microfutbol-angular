@@ -1,0 +1,142 @@
+<div class="home-delegado-content">
+
+  <h2 class="text-center mb-4 fw-bold text-uppercase">
+    Panel del Delegado
+  </h2>
+
+  <div *ngIf="!equipo" class="alert alert-warning text-center">
+    <h5>No tienes un equipo registrado aún.</h5>
+    <p>Para poder administrar jugadores debes crear un equipo.</p>
+    <a class="btn btn-primary mt-2" [routerLink]="['/equipos/add']">Crear Equipo</a>
+  </div>
+
+  <div *ngIf="equipo">
+    <div class="card shadow p-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-uppercase mb-0">{{ equipo.nombre }}</h4>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary btn-sm fw-bold" (click)="verTorneos()">
+            Ver Torneos
+          </button>
+
+          <button *ngIf="equipo.torneoId" class="btn btn-warning btn-sm fw-bold" (click)="salirTorneo()">Salir del Torneo</button>
+
+          <button class="btn btn-danger btn-sm" (click)="deleteEquipo(equipo._id)">
+            Eliminar
+          </button>
+        </div>
+      </div>
+
+      <p><strong>Delegado:</strong> {{ equipo.delegadoId.nombre }}</p>
+      <p><strong>Fecha creación:</strong> {{ equipo.fechaCreacion }}</p>
+      <button class="btn btn-warning mt-2" [routerLink]="['/equipos/edit', equipo._id]">Editar Equipo</button>
+
+    </div>
+
+    <div class="card shadow p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold">Jugadores de tu equipo</h4>
+        <button class="btn btn-success" [routerLink]="['/jugadores/add']">Agregar Jugador</button>
+      </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered mt-3 align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Dorsal</th>
+            <th>Documentos</th>
+            <th>Estado</th>
+            <th>Foto</th>
+            <th style="width: 180px;">Opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let jugador of jugadores; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ jugador.nombre }}</td>
+            <td>{{ jugador.numero }}</td>
+
+            <td>
+              <ng-container *ngIf="jugador.documentos && jugador.documentos.length > 0; else noDocs">
+                <a *ngFor="let doc of jugador.documentos" [href]="'http://localhost:4000/uploads/' + doc" target="_blank" class="d-block">{{ doc }}</a>
+              </ng-container>
+
+              <ng-template #noDocs>
+                <span class="text-muted">Sin documentos</span>
+              </ng-template>
+            </td>
+
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  'bg-warning': jugador.estado === 'Pendiente',
+                  'bg-success': jugador.estado === 'Validado',
+                  'bg-danger': jugador.estado === 'Rechazado'
+                }">
+                {{ jugador.estado }}
+              </span>
+            </td>
+
+            <td>
+              <img *ngIf="jugador.foto" [src]="'http://localhost:4000/uploads/' + jugador.foto" alt="Foto jugador"width="100">
+              <span *ngIf="!jugador.foto" class="text-muted">Sin foto</span>
+            </td>
+
+            <td class="d-flex gap-1">
+              <button class="btn btn-info btn-sm" [routerLink]="['/jugadores/detalle', jugador._id]">Ver</button>
+              <button class="btn btn-primary btn-sm" [routerLink]="['/jugadores/edit', jugador._id]">Editar</button>
+              <button class="btn btn-danger btn-sm" (click)="deleteJugador(jugador._id)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <div *ngIf="jugadores.length === 0" class="text-center text-muted p-3">
+        No hay jugadores registrados.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-torneos-overlay" *ngIf="mostrarTorneos">
+  <div class="modal-torneos">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="fw-bold text-uppercase m-0">Torneos Disponibles</h3>
+      <button class="btn-close" (click)="verTorneos()"></button>
+    </div>
+
+    <div *ngIf="torneos.length === 0" class="alert alert-info text-center">
+      No hay torneos registrados por el administrador.
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6" *ngFor="let torneo of torneos">
+        <div class="card shadow-sm border-0 rounded-4 p-3">
+
+          <h4 class="fw-bold text-center">{{ torneo.nombre }}</h4>
+           <div *ngIf="equipo?.torneoId === torneo._id">
+            <span class="badge bg-success p-2 w-100 text-center d-block mb-2">
+              Ya estás inscrito
+            </span>
+
+            <button class="btn btn-warning w-100 fw-bold" (click)="salirTorneo()">
+              Salir del torneo
+            </button>
+          </div>
+
+          <div *ngIf="equipo?.torneoId !== torneo._id">
+            <button class="btn btn-primary w-100 fw-bold"(click)="inscribirEquipo(torneo._id)">
+              Inscribirse
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

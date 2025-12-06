@@ -1,0 +1,130 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" routerLink="/home-publico">Torneo Microfútbol</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="btn btn-outline-light fw-bold px-4 py-2 rounded-pill" routerLink="/login">
+            Login Admin/Delegado
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="bg-light py-5">
+
+  <div class="container">
+
+    <h2 class="text-center mb-4 fw-bold text-uppercase">
+      Equipos y jugadores validados
+    </h2>
+
+    <div class="mb-4">
+      <input type="text" class="form-control form-control-lg" placeholder="Buscar jugador por nombre"
+             [(ngModel)]="buscarNombreJugador" (input)="filtrarJugadores()">
+    </div>
+
+    <div *ngIf="equipos.length === 0" class="alert alert-info text-center py-3">
+      No hay equipos inscritos aún.
+    </div>
+
+    <div class="row g-4">
+      <div *ngFor="let equipo of equipos" class="col-md-6 col-lg-4">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h4 class="fw-bold">{{ equipo.nombre }}</h4>
+            <p><strong>Delegado:</strong> {{ equipo.delegadoId.nombre || 'Sin delegado' }}</p>
+
+            <h5>Jugadores validados:</h5>
+            <ul *ngIf="jugadoresPorEquipo(equipo._id).length > 0" class="list-group list-group-flush">
+              <li *ngFor="let jugador of jugadoresPorEquipo(equipo._id)" class="list-group-item d-flex justify-content-between align-items-center">
+                {{ jugador.nombre }} - Dorsal: {{ jugador.numero }}
+              </li>
+            </ul>
+            <p *ngIf="jugadoresPorEquipo(equipo._id).length === 0" class="text-muted">No hay jugadores validados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="text-center mb-4 fw-bold text-uppercase mt-5">
+      Calendario de torneos
+    </h2>
+
+    <div *ngIf="torneos.length === 0" class="alert alert-info text-center py-3">
+      No hay torneos disponibles.
+    </div>
+
+    <div class="row g-4">
+      <div *ngFor="let torneo of torneos" class="col-md-6 col-lg-4">
+        <div class="card shadow h-100 border-0">
+          <div class="card-body">
+            <h4 class="fw-bold">{{ torneo.nombre }}</h4>
+            
+            <div *ngIf="torneo.fases.length > 0">
+              <ul class="list-group list-group-flush">
+                <li *ngFor="let fase of torneo.fases" class="list-group-item d-flex justify-content-between align-items-center">
+                  {{ fase.nombre }}
+                  <button class="btn btn-sm btn-primary" (click)="faseSeleccionada = fase">
+                    Ver Calendario
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <p *ngIf="torneo.fases.length === 0" class="text-muted mt-2">
+              No hay fases definidas para este torneo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="faseSeleccionada" class="mt-4 card shadow p-3 border-0">
+      <h4 class="fw-bold mb-3">Calendario: {{ faseSeleccionada.nombre }}</h4>
+      <button class="btn btn-secondary mb-3" (click)="faseSeleccionada = null">Cerrar Calendario</button>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Equipo A</th>
+              <th>Equipo B</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let partido of faseSeleccionada.calendario; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ partido.equipoA }}</td>
+              <td>{{ partido.equipoB }}</td>
+              <td>{{ partido.fecha ? (partido.fecha | date:'short') : 'Sin asignar' }}</td>
+            </tr>
+            <tr *ngIf="!faseSeleccionada.calendario.length">
+              <td colspan="4" class="text-center text-muted">No hay partidos programados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="text-center mb-4 fw-bold text-uppercase mt-5">
+      Tablas de posiciones (Próximamente)
+    </h2>
+    <h2 class="text-center mb-4 fw-bold text-uppercase mt-5">
+      Llaves de eliminación directa (Próximamente)
+    </h2>
+
+    <h2 class="text-center mb-4 fw-bold text-uppercase mt-5">
+      Estadísticas del torneo (Próximamente)
+    </h2>
+  </div>
+</div>
